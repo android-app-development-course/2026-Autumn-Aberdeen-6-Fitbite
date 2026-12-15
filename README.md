@@ -4,9 +4,18 @@
 
 基于设计交接包实现的 Kotlin + Jetpack Compose Android 应用。
 
+## 安装包
+仓库根目录提供可直接安装的 [FitBite_3.1.0.apk](FitBite_3.1.0.apk)（包名 `com.group6.fitbite`，versionCode 4）。
+
+- 支持 Android 8.0（API 26）及以上。
+- 由当前源码以 Debug 方式构建并使用 Android Debug 签名，适合课堂展示和侧载安装。若设备上已安装过使用其他电脑调试签名的同包名 FitBite，需要先卸载旧版；正式发布需替换为正式签名。
+- SHA-256：`E557A5A5E9E6E8592EFAB36592F5AF278E88108A4F6759D26287EA8223B8909E`。
+
+仓库根目录同时保留了课程展示 PPT、界面演示视频和商业计划书等资料。
+
 ## 环境要求
 - Android Studio
-- JDK 17（本次使用 17.0.12）
+- JDK 17（本次使用 17.0.21.1）
 - Android SDK Platform 36
 - Android Build Tools 36.0.0
 - Gradle Wrapper 8.13
@@ -16,7 +25,7 @@
 
 ## 首次打开
 1. 在 Android Studio 中选择 `Open`。
-2. 打开本目录 `FitBiteApp`。
+2. 打开本目录（Android 工程根目录；若从交付压缩包解压，则打开其中的 `FitBiteApp` 目录）。
 3. 等待 Gradle Sync 完成。
 4. 如果没有 `local.properties`，Android Studio 通常会自动生成；也可以参考 `local.properties.example`。
 5. 准备一个 Android 8.0（API 26）以上模拟器或真机。
