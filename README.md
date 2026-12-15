@@ -64,6 +64,23 @@
 - 连续保存同一餐是否会重复计数。
 - 无记录日期在复盘图中是否仍显示留白。
 
+## 向模拟器添加测试图片
+FitBite 的“从相册选择”使用系统 Photo Picker，它显示的是 **MediaStore 已索引**的图片，而不是直接读取文件夹。通过 Android Studio 的 Device Explorer 把图片复制到 `/sdcard/Pictures/FitBite/` 后，文件虽然已经在模拟器里，但系统相册不会自动刷新；重启模拟器也不一定能触发扫描，所以会出现“文件在，但相册看不到”的情况。
+
+复制完成后，在本工程根目录运行：
+
+```powershell
+.\tools\refresh-emulator-gallery.ps1
+```
+
+也可以直接双击 `tools\refresh-emulator-gallery.bat`。脚本会找到当前模拟器，向 `/sdcard/Pictures/FitBite/` 下的文件发送 `MEDIA_SCANNER_SCAN_FILE` 广播，并列出已索引图片的尺寸。随后打开“拍照识别 → 从相册选择”，新图片会出现在 Recent 顶部。如果同时连接了多个设备，可指定：
+
+```powershell
+.\tools\refresh-emulator-gallery.ps1 -Device emulator-5554
+```
+
+新图片复制进去后不需要重启模拟器，只需要执行一次刷新。
+
 ## 边界
 - 食物识别使用本地颜色/亮度启发式分析，不是生产级训练模型，必须允许用户人工校正。
 - 营养值为通用示例估算，不构成医疗或营养处方。
